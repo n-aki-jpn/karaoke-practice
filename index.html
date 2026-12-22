@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>OTOIRO — カラオケ練習</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="OTOIRO ホーム">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>OTOIRO<small>VOICE STUDIO</small></span>
+      </a>
+
+      <div class="side-label">STUDIO</div>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <a class="nav-item active" href="#practice"><span class="nav-icon">◉</span>練習スタジオ</a>
+        <a class="nav-item" href="#practice" data-inert><span class="nav-icon">♫</span>マイソング</a>
+        <a class="nav-item" href="#practice" data-inert><span class="nav-icon">▤</span>練習レポート</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✳</span>
+          <p>いい声は、<br>自分の音を聴くことから。</p>
+          <span class="tip-caption">今日も気楽にいこう</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">U</div>
+          <div><strong>ゲストユーザー</strong><small>無料プラン</small></div>
+          <span class="profile-more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main id="practice" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>スタジオ</span><span class="crumb-slash">/</span><strong>音程トレーナー</strong></div>
+        <div class="topbar-right"><span class="live-dot"></span><span id="topStatus">準備完了</span><button class="icon-button" aria-label="ヘルプ">?</button></div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>REAL-TIME PITCH TRAINING</div>
+          <h1>音程トレーナー<span class="heading-spark">✳</span></h1>
+          <p>好きな曲に合わせて歌ってみよう。声の高さをリアルタイムで見える化します。</p>
+        </div>
+        <div class="session-pill"><span class="session-icon">◷</span><span>今日の練習</span><strong id="sessionTime">00:00</strong></div>
+      </section>
+
+      <div class="workspace">
+        <section class="left-column">
+          <article class="card chart-card">
+            <div class="card-heading chart-heading">
+              <div><div class="section-kicker">LIVE ANALYSIS</div><h2>音程の推移</h2></div>
+              <div class="chart-tools"><span id="chartMode" class="sample-tag"><i></i>サンプル表示</span><button id="clearBtn" class="text-button">リセット</button></div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot target-dot"></i>参照音源</span>
+              <span><i class="legend-dot voice-dot"></i>あなたの声</span>
+              <span class="chart-unit">音の高さ（音名）</span>
+            </div>
+            <div class="chart-wrap"><canvas id="pitchChart" aria-label="参照音源と歌声の音程推移グラフ"></canvas></div>
+            <div class="chart-footer"><span id="chartHint">サンプル曲での表示イメージです</span><span>直近 20 秒 <span class="footer-arrow">↗</span></span></div>
+          </article>
+
+          <div class="metrics-grid">
+            <article class="card metric-card score-card">
+              <div class="metric-label">音程一致度 <span class="help-dot" title="参照音源と歌声の音程差から算出">i</span></div>
+              <div class="score-row"><strong id="scoreValue">82</strong><span class="score-percent">%</span><span id="scoreChange" class="score-change">+6% <small>前回比</small></span></div>
+              <div class="score-track"><span id="scoreBar" style="width:82%"></span></div>
+              <div class="metric-foot"><span id="scoreCaption">いい感じ！その調子</span><span class="score-spark">⌁</span></div>
+            </article>
+            <article class="card metric-card note-card">
+              <div class="metric-label">いま歌っている音 <span class="mic-mini">●</span></div>
+              <div class="note-row"><strong id="currentNote">A₄</strong><span id="noteCents" class="cents-label">+8 cents</span></div>
+              <div class="note-sub" id="noteSub">基準音との差はわずかです</div>
+              <div class="note-decoration"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+          </div>
+
+          <div class="notice"><span class="notice-icon">ⓘ</span><p>音程の判定はマイクに届く音をもとにしています。スピーカーの音量を下げるか、イヤホンを使うと歌声をより正確に測れます。</p></div>
+        </section>
+
+        <aside class="right-column">
+          <article class="card setup-card">
+            <div class="card-heading setup-heading"><div><div class="section-kicker">QUICK SETUP</div><h2>練習をはじめる</h2></div><span class="setup-step">01 <i>/</i> 02</span></div>
+
+            <section class="song-data-panel" aria-labelledby="songDataTitle">
+              <div class="song-data-heading">
+                <div><div class="section-kicker">FREE REFERENCE DATA</div><h3 id="songDataTitle">曲データを選ぶ</h3></div>
+                <span class="free-chip">無料</span>
+              </div>
+              <div class="song-source-switch">
+                <button id="songleTab" class="song-tab is-selected" type="button">Songle検索</button>
+                <button id="midiTab" class="song-tab" type="button">手元のMIDI</button>
+              </div>
+              <div id="songlePanel" class="song-source-panel">
+                <form id="songSearchForm" class="song-search-form">
+                  <input id="songSearchInput" type="search" placeholder="曲名・アーティスト名" autocomplete="off" aria-label="曲名またはアーティスト名">
+                  <button id="songSearchBtn" type="submit">検索</button>
+                </form>
+                <p class="song-source-help">登録済みの曲だけ検索できます。カバー等も混在します。取得できるのは拍・メロディーのタイミング情報で、音高は含まれません。検索語・曲URLはSongleに送信されます。</p>
+                <div id="songResults" class="song-results" aria-live="polite"></div>
+              </div>
+              <div id="midiPanel" class="song-source-panel" hidden>
+                <button id="midiImportBtn" class="midi-import-button" type="button"><span>＋</span> MIDIファイルを読み込む</button>
+                <input id="midiFileInput" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+                <p class="song-source-help">Standard MIDI（.mid / .midi）を端末から選択します。ファイルはこのブラウザー内で解析され、送信・保存されません。</p>
+                <label id="midiTrackRow" class="midi-track-row" hidden>メロディートラック <select id="midiTrackSelect" aria-label="メロディートラック"></select></label>
+              </div>
+              <div id="selectedSong" class="selected-song" hidden>
+                <div class="selected-song-info"><span class="selected-song-icon">♫</span><div><strong id="selectedSongTitle">—</strong><small id="selectedSongMeta">—</small></div></div>
+                <div id="songDataSummary" class="song-data-summary"></div>
+                <div id="songPlaybackStatus" class="song-playback-status">曲データを選ぶと、ここに同期状態が表示されます。</div>
+                <button id="songSyncBtn" class="song-sync-button" type="button" disabled>曲の頭で同期スタート</button>
+                <div class="sync-hint">曲を先頭から再生して、再生開始に合わせて押してください。</div>
+              </div>
+              <div id="songSourceError" class="song-source-error" role="status" hidden></div>
+              <div class="songle-credit">解析データ: <a href="https://widget.songle.jp/" target="_blank" rel="noreferrer">Songle Widget / 産総研</a> · <a href="https://api.songle.jp/terms_of_use.pdf" target="_blank" rel="noreferrer">利用規約</a> · 非商用向け</div>
+            </section>
+
+            <div class="source-block">
+              <div class="source-title"><span class="step-number">1</span><div><strong>参照音源</strong><small>ブラウザーで再生中の曲を共有</small></div><span id="sourceStatus" class="state-tag">未接続</span></div>
+              <button id="shareBtn" class="source-button"><span class="button-symbol">♫</span><span><strong>ブラウザー音源を共有</strong><small>YouTube Music などのタブ</small></span><span class="button-arrow">→</span></button>
+              <div class="source-note">共有ダイアログで曲のタブを選び、「タブの音声を共有」をオンにしてください。</div>
+            </div>
+
+            <div class="divider"><span></span><small>AND</small><span></span></div>
+
+            <div class="source-block mic-block">
+              <div class="source-title"><span class="step-number">2</span><div><strong>あなたの声</strong><small>マイク入力をリアルタイム解析</small></div><span id="micStatus" class="state-tag">未接続</span></div>
+              <button id="micBtn" class="mic-button"><span class="mic-button-icon">♩</span><span id="micBtnText">マイクを接続</span><span class="button-arrow">→</span></button>
+              <div class="input-level"><span>入力レベル</span><div class="level-track"><span id="levelBar"></span></div><span id="levelText">—</span></div>
+            </div>
+
+            <button id="demoBtn" class="demo-button"><span>▷</span> デモで試してみる</button>
+            <p class="privacy-note"><span>◇</span> 音声はこの端末内で処理され、保存・送信されません。</p>
+            <div id="errorMessage" class="error-message" role="alert" hidden></div>
+          </article>
+
+          <article class="card tips-card">
+            <div class="tips-heading"><span class="bulb">✧</span><div><strong>うまく測るコツ</strong><small>より正確な音程チェックに</small></div></div>
+            <ul><li>イヤホンで曲を聴く</li><li>マイクに向かって歌う</li><li>静かな場所で練習する</li></ul>
+            <div class="tips-bottom"><span>曲のメロディーを拾いにくい時は？</span><span>↗</span></div>
+          </article>
+          <div class="compat-note">Chrome / Edge 推奨　·　マイクと画面共有の許可が必要です</div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>OTOIRO <i>·</i> 声を、もっと好きになる。</span><span>プライバシーを大切にしています</span></footer>
+    </main>
+  </div>
+  <script src="midi-parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
